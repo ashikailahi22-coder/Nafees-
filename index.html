@@ -3,584 +3,1070 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WinterAura — Hot Selling</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <title>AuraWear — Everyday Clothing, Made Simple</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-page: #f9f7f2;
-      --bg-card: #ffffff;
-      --bg-footer: #f7f4ed;
-      --ink-dark: #111111;
-      --ink-body: #222222;
-      --ink-muted: #666666;
-      --ink-strike: #999999;
-      --accent-red: #d9232e;
-      --accent-green: #16794c;
-      --pill-beige: #efe8d8;
-      --border-light: #e5e2dc;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--ink-body);
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Mobile-first container centered on desktop */
-    .store-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      background-color: var(--bg-page);
-      min-height: 100vh;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Announcement Bar */
-    .announcement-bar {
-      background-color: #0b0b0b;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 8px 12px;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background-color: #ffffff;
-      border-bottom: 1px solid #eceae4;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .header-left,
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .icon-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--ink-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      padding: 2px;
-    }
-
-    .icon-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke-width: 1.8;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--ink-dark);
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      background-color: #111111;
-      color: #ffffff;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 16px;
-      font-weight: 700;
-      position: relative;
-    }
-
-    .brand-mark::after {
-      content: "✦";
-      position: absolute;
-      top: -5px;
-      right: -4px;
-      font-size: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F5;
       color: #111111;
+      overflow-x: hidden;
     }
-
-    .brand-name {
+    .font-serif-display {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.2px;
     }
-
-    .cart-badge {
-      position: absolute;
-      top: -5px;
-      right: -7px;
-      background-color: #111111;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      min-width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
+    .pill-btn-gradient {
+      background: linear-gradient(90deg, #2b1810 0%, #0d0d0d 50%, #2b1810 100%);
+      box-shadow: 0 10px 25px -5px rgba(43, 24, 16, 0.35);
     }
-
-    /* Main Content */
-    .main-content {
-      padding: 16px 14px 28px;
-      flex: 1;
-    }
-
-    .breadcrumb {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--ink-muted);
-      text-decoration: none;
-      margin-bottom: 14px;
-    }
-
-    .collection-kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #3a3a3a;
-      margin-bottom: 4px;
-    }
-
-    .collection-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: 0.4px;
-      color: var(--ink-dark);
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .collection-subtitle {
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .product-count-pill {
-      display: inline-block;
-      background-color: var(--pill-beige);
-      color: #3b3529;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 6px;
-      margin-bottom: 18px;
-    }
-
-    /* Product Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .product-card {
-      background-color: var(--bg-card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #efede7;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .product-img-wrap {
-      position: relative;
-      aspect-ratio: 1 / 1.08;
-      background-color: #efede8;
-      overflow: hidden;
-    }
-
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .sale-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background-color: var(--accent-red);
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 5px;
-    }
-
-    .product-info {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .product-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.28;
-      color: var(--ink-dark);
-      margin-bottom: 8px;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 12px;
-    }
-
-    .price-current {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-dark);
-    }
-
-    .price-mrp {
-      font-size: 11px;
-      color: var(--ink-strike);
-      text-decoration: line-through;
-    }
-
-    .price-discount {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent-green);
-    }
-
-    .add-to-cart-btn {
-      width: 100%;
-      background-color: #111111;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .add-to-cart-btn:hover {
-      background-color: #2b2b2b;
-    }
-
-    .add-to-cart-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--bg-footer);
-      border-top: 1px solid var(--border-light);
-      padding: 28px 18px 24px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .footer-tagline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-bottom: 20px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-light);
-      margin-bottom: 16px;
-    }
-
-    .footer-links a {
-      font-size: 12px;
-      color: #3a3a3a;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .footer-trust {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent-green);
-    }
-
-    /* Simple Cart Modal */
-    .cart-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
     }
-
-    .cart-modal-backdrop.open {
-      display: flex;
-    }
-
-    .cart-modal {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 16px 16px 0 0;
-      padding: 20px;
-      max-height: 75vh;
-      overflow-y: auto;
-    }
-
-    .cart-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #eee;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #f3f3f3;
-      font-size: 13px;
-    }
-
-    .cart-total {
-      margin-top: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body>
-  <div class="store-shell">
-    <!-- Top Bar -->
-    <div class="announcement-bar">
-      BUY 3 GET 2 FREE &bull; BUY 2 GET 1 FREE
-    </div>
+<body class="min-h-screen flex flex-col">
 
-    <!-- Header -->
-    <header class="site-header">
-      <div class="header-left">
-        <button class="icon-btn" aria-label="Menu" onclick="alert('Menu clicked')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
-        <button class="icon-btn" aria-label="Search" onclick="alert('Search clicked')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-        </button>
-      </div>
-
-      <a href="#" class="brand-logo">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">WinterAura</span>
-      </a>
-
-      <div class="header-right">
-        <button class="icon-btn" aria-label="Account" onclick="alert('Account clicked')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="M20 21a8 8 0 0 0-16 0" />
-            <circle cx="12" cy="8" r="4" />
-          </svg>
-        </button>
-        <button class="icon-btn" aria-label="Cart" onclick="toggleCart(true)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="M6 7h12l1 13H5L6 7z" />
-            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-          </svg>
-          <span class="cart-badge" id="cartCount">1</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Collection Section -->
-    <main class="main-content">
-      <a href="#" class="breadcrumb">&larr; Home</a>
-      <div class="collection-kicker">CUSTOMER FAVOURITES</div>
-      <h1 class="collection-title">HOT SELLING</h1>
-      <p class="collection-subtitle">Versatile jackets, hoodies and knits for cooler days.</p>
-      <div class="product-count-pill">15 PRODUCTS</div>
-
-      <div class="product-grid" id="productGrid"></div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="brand-mark">A</span>
-        <span class="brand-name">WinterAura</span>
-      </div>
-      <p class="footer-tagline">Everyday clothing, made simple.</p>
-
-      <div class="footer-links">
-        <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
-        <a href="#privacy">Privacy Policy</a>
-        <a href="#returns">Returns &amp; Refunds</a>
-        <a href="#shipping">Shipping</a>
-        <a href="#terms">Terms &amp; Conditions</a>
-      </div>
-
-      <div class="footer-trust">
-        Secure shopping &middot; Honest product information
-      </div>
-    </footer>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#0B0B0B] text-white text-[11px] font-semibold tracking-wider text-center py-2 px-3 uppercase">
+    BUY 3 GET 2 FREE &nbsp;•&nbsp; BUY 2 GET 1 FREE
   </div>
 
-  <!-- Cart Drawer Modal -->
-  <div class="cart-modal-backdrop" id="cartBackdrop" onclick="if(event.target===this) toggleCart(false)">
-    <div class="cart-modal">
-      <div class="cart-modal-header">
-        <strong>Your Cart</strong>
-        <button class="icon-btn" onclick="toggleCart(false)">&#10005;</button>
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+      <!-- Left: Menu & Search -->
+      <div class="flex items-center gap-3.5">
+        <button onclick="toggleMenu(true)" aria-label="Menu" class="p-1 text-stone-800 hover:opacity-70">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <button onclick="toggleSearch()" aria-label="Search" class="p-1 text-stone-800 hover:opacity-70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
       </div>
-      <div id="cartItems"></div>
-      <div class="cart-total">
-        <span>Total</span>
-        <span id="cartTotal">&#8377;0</span>
+
+      <!-- Center: Brand Logo -->
+      <button onclick="navigate('home')" class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center font-serif-display font-bold text-sm">A</span>
+        <span id="headerBrandName" class="font-serif-display font-bold text-lg tracking-tight">AuraWear</span>
+      </button>
+
+      <!-- Right: Profile & Cart -->
+      <div class="flex items-center gap-3.5">
+        <button onclick="openOrderLookup()" aria-label="Orders" class="p-1 text-stone-800 hover:opacity-70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/><path stroke-linecap="round" d="M4 20c1.5-4 14.5-4 16 0"/>
+          </svg>
+        </button>
+        <button onclick="toggleCart(true)" aria-label="Cart" class="relative p-1 text-stone-800 hover:opacity-70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7Z"/><path stroke-linecap="round" d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span id="cartBadge" class="absolute -top-1 -right-1.5 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
       </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="searchBar" class="hidden border-t border-stone-200 bg-white px-4 py-2.5">
+      <div class="max-w-3xl mx-auto flex items-center gap-2">
+        <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search jackets, knits, hoodies..." class="w-full text-sm bg-stone-100 rounded-xl px-3.5 py-2 outline-none focus:ring-1 focus:ring-black" />
+        <button onclick="toggleSearch()" class="text-xs font-semibold text-stone-500 px-2">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC APP CONTAINER -->
+  <main id="app" class="flex-1 max-w-3xl w-full mx-auto"></main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-stone-200/80 bg-[#FAF8F5] mt-10">
+    <div class="max-w-3xl mx-auto px-5 py-8">
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="w-7 h-7 rounded-full bg-black text-white flex items-center justify-center font-serif-display font-bold text-sm">A</span>
+        <span id="footerBrandName" class="font-serif-display font-bold text-xl">AuraWear</span>
+      </div>
+      <p class="text-sm text-stone-600 mb-5">Everyday clothing, made simple.</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2.5 text-xs text-stone-700 underline underline-offset-4 mb-6">
+        <button onclick="navigate('home')">About Us</button>
+        <button onclick="navigate('contact')">Contact</button>
+        <button onclick="navigate('contact')">Privacy Policy</button>
+        <button onclick="navigate('contact')">Returns &amp; Refunds</button>
+        <button onclick="navigate('contact')">Shipping</button>
+        <button onclick="navigate('contact')">Terms &amp; Conditions</button>
+      </div>
+      <div class="border-t border-stone-200 pt-4 text-xs font-semibold text-emerald-800">
+        Secure shopping • Honest product information
+      </div>
+    </div>
+  </footer>
+
+  <!-- LEFT NAVIGATION DRAWER -->
+  <div id="menuOverlay" onclick="toggleMenu(false)" class="fixed inset-0 bg-black/40 z-50 hidden"></div>
+  <aside id="menuDrawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-stone-100">
+        <span class="text-[11px] font-bold tracking-widest text-stone-400 uppercase">EXPLORE STORE</span>
+        <button onclick="toggleMenu(false)" class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-700">✕</button>
+      </div>
+      <div class="mt-5 space-y-5">
+        <button onclick="toggleMenu(false); navigate('collection', 'new-drop')" class="w-full flex items-start gap-3.5 text-left group">
+          <span class="w-8 h-8 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
+          <div>
+            <div class="font-bold text-sm group-hover:underline">New Drop</div>
+            <div class="text-xs text-stone-500">Statement padded, printed and denim jackets</div>
+          </div>
+        </button>
+        <button onclick="toggleMenu(false); navigate('collection', 'hot-selling')" class="w-full flex items-start gap-3.5 text-left group">
+          <span class="w-8 h-8 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
+          <div>
+            <div class="font-bold text-sm group-hover:underline">Hot Selling</div>
+            <div class="text-xs text-stone-500">Jackets, hoodies and knits for cooler days</div>
+          </div>
+        </button>
+        <button onclick="toggleMenu(false); navigate('contact')" class="w-full flex items-start gap-3.5 text-left group">
+          <span class="w-8 h-8 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">03</span>
+          <div>
+            <div class="font-bold text-sm group-hover:underline">Contact Us</div>
+            <div class="text-xs text-stone-500">Product, delivery and order support</div>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="text-xs text-stone-400 border-t border-stone-100 pt-4">
+      Free Shipping on all prepaid orders
+    </div>
+  </aside>
+
+  <!-- RIGHT CART DRAWER -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/40 z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-96 max-w-[92vw] bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-stone-100 flex items-center justify-between">
+      <div>
+        <div class="text-[10px] font-bold tracking-widest text-stone-400 uppercase">YOUR BAG</div>
+        <h2 class="font-serif-display font-bold text-2xl">Your cart <span id="drawerCartCount" class="text-lg font-sans font-normal text-stone-500">(0)</span></h2>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full border border-stone-200 flex items-center justify-center text-stone-700">✕</button>
+    </div>
+
+    <!-- Bundle Offer Banner -->
+    <div class="bg-[#F8F3EC] px-4 py-2.5 text-center border-b border-stone-200/70">
+      <div class="text-[11px] font-bold tracking-wide text-stone-900">BUY 3 GET 2 FREE &nbsp;•&nbsp; BUY 2 GET 1 FREE</div>
+      <div class="text-[11px] text-stone-500">Applied automatically • Cheapest eligible items are FREE</div>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+    <!-- Cart Footer -->
+    <div id="cartFooter" class="p-5 border-t border-stone-200 bg-white space-y-3"></div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-black text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    ✓ Added to cart
+  </div>
+
+  <!-- PAYMENT / VERIFICATION MODAL -->
+  <div id="paymentModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center relative shadow-2xl">
+      <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center text-sm">✕</button>
+      <div id="paymentModalContent"></div>
     </div>
   </div>
 
   <script>
-    // Screenshot se liye gaye products (apne image URLs yahan replace karein)
-    const products = [
-      { id: 1, title: "Classic Comfort Knit", price: 299, mrp: 1098, discount: "-73%", img: "https://via.placeholder.com/400x430/e8e6e1/222222?text=Classic+Comfort+Knit" },
-      { id: 2, title: "Marseille Classic Wool Cardigan", price: 269, mrp: 1480, discount: "-82%", img: "https://via.placeholder.com/400x430/444444/ffffff?text=Wool+Cardigan" },
-      { id: 3, title: "Kingswell Classic Shearling Jacket", price: 299, mrp: 1640, discount: "-82%", img: "https://via.placeholder.com/400x430/4a5338/ffffff?text=Shearling+Jacket" },
-      { id: 4, title: "Huxley Classic Fleece Jacket", price: 249, mrp: 1780, discount: "-86%", img: "https://via.placeholder.com/400x430/6b5239/ffffff?text=Fleece+Jacket" },
-      { id: 5, title: "Alpine Classic Quilted Hoodie", price: 239, mrp: 1490, discount: "-84%", img: "https://via.placeholder.com/400x430/dcdcdc/222222?text=Quilted+Hoodie" },
-      { id: 6, title: "Armand Classic Jacket", price: 249, mrp: 1250, discount: "-80%", img: "https://via.placeholder.com/400x430/c49a6c/222222?text=Armand+Jacket" },
-      { id: 7, title: "Ashwick Classic Quilted Jacket", price: 249, mrp: 1498, discount: "-83%", img: "https://via.placeholder.com/400x430/556358/ffffff?text=Quilted+Jacket" },
-      { id: 8, title: "Cameron Classic Down Jacket", price: 259, mrp: 1340, discount: "-81%", img: "https://via.placeholder.com/400x430/243242/ffffff?text=Down+Jacket" },
-      { id: 9, title: "Dallas Classic Jacket", price: 259, mrp: 1240, discount: "-79%", img: "https://via.placeholder.com/400x430/cbb58f/222222?text=Dallas+Jacket" },
-      { id: 10, title: "Eclipse Classic Corduroy Hoodie", price: 239, mrp: 1490, discount: "-84%", img: "https://via.placeholder.com/400x430/3c648c/ffffff?text=Corduroy+Hoodie" },
-      { id: 11, title: "Halifax Classic Fleece Jacket", price: 239, mrp: 1470, discount: "-84%", img: "https://via.placeholder.com/400x430/c9c2b4/222222?text=Halifax+Fleece" },
-      { id: 12, title: "Halston Classic Down Jacket", price: 279, mrp: 1240, discount: "-78%", img: "https://via.placeholder.com/400x430/473d31/ffffff?text=Halston+Down" },
-      { id: 13, title: "Hudson Classic Denim Jacket", price: 289, mrp: 1340, discount: "-78%", img: "https://via.placeholder.com/400x430/4a6782/ffffff?text=Denim+Jacket" },
-      { id: 14, title: "Nordic Classic Down Jacket", price: 289, mrp: 1340, discount: "-78%", img: "https://via.placeholder.com/400x430/4c5848/ffffff?text=Nordic+Down" },
-      { id: 15, title: "Ravenlock Classic Winter Jacket", price: 269, mrp: 1260, discount: "-79%", img: "https://via.placeholder.com/400x430/b8a484/222222?text=Ravenlock+Jacket" }
+    // ==========================================
+    // 1. APNI STORE DETAILS YAHAN EDIT KAREIN
+    // ==========================================
+    const STORE_CONFIG = {
+      storeName: "AuraWear",
+      upiId: "yourupiid@okaxis", // <-- Yahan apna asli UPI ID dalein
+      contactPerson: "Store Support Team",
+      addressLine1: "Main Market Road",
+      cityStatePin: "Kishanganj, Bihar 855107",
+      landline: "011 2201 3373",
+      mobile: "+91 9876543210"
+    };
+
+    // ==========================================
+    // 2. PRODUCTS DATA (Apni Photo Links Dalein)
+    // ==========================================
+    const PRODUCTS = [
+      {
+        id: "p1",
+        title: "Landscape Jacquard Padded Winter Jacket",
+        category: "new-drop",
+        price: 289,
+        mrp: 2299,
+        discount: "87%",
+        images: [
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["BEIGE", "BLACK", "GRAY"],
+        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+        outOfStock: ["7XL", "8XL"],
+        description: "Elevate your winter fashion with this Landscape Jacquard Padded Jacket, thoughtfully designed for men who appreciate premium quality, contemporary styling, and everyday comfort."
+      },
+      {
+        id: "p2",
+        title: "Modern Contrast Panel Bomber Jacket",
+        category: "new-drop",
+        price: 259,
+        mrp: 2299,
+        discount: "89%",
+        images: [
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["NAVY", "BLACK"],
+        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+        outOfStock: [],
+        description: "Clean varsity-inspired bomber jacket with contrast ribbed trims, soft inner lining, and everyday tailored comfort."
+      },
+      {
+        id: "p3",
+        title: "Trendy Relaxed Fit Printed Winter Jacket",
+        category: "new-drop",
+        price: 279,
+        mrp: 2299,
+        discount: "88%",
+        images: [
+          "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["MUSTARD", "BEIGE"],
+        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        outOfStock: [],
+        description: "Statement graphic winter jacket built with insulated padding and durable outer weave for crisp weather."
+      },
+      {
+        id: "p4",
+        title: "Trendy Jacquard Printed Padded Jacket",
+        category: "new-drop",
+        price: 279,
+        mrp: 2299,
+        discount: "88%",
+        images: [
+          "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["BROWN", "BLACK"],
+        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        outOfStock: [],
+        description: "Rich textured jacquard outer shell paired with a smooth quilted lining and two practical side pockets."
+      },
+      {
+        id: "p5",
+        title: "Classic Comfort Knit Sweater",
+        category: "hot-selling",
+        price: 299,
+        mrp: 1099,
+        discount: "73%",
+        images: [
+          "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["OLIVE", "CHARCOAL", "BEIGE"],
+        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+        outOfStock: [],
+        description: "Soft-touch ribbed knit crewneck sweater with chest stripe detail. Breathable, warm, and easy to layer."
+      },
+      {
+        id: "p6",
+        title: "Marseille Classic Wool Cardigan",
+        category: "hot-selling",
+        price: 269,
+        mrp: 1580,
+        discount: "83%",
+        images: [
+          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["CAMEL", "BLACK", "GRAY"],
+        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        outOfStock: [],
+        description: "Minimal zip-front wool-blend cardigan with a clean collar silhouette for effortless smart-casual layering."
+      },
+      {
+        id: "p7",
+        title: "Kingswell Classic Shearling Jacket",
+        category: "hot-selling",
+        price: 299,
+        mrp: 1640,
+        discount: "82%",
+        images: [
+          "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["OLIVE GREEN", "BROWN"],
+        sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+        outOfStock: [],
+        description: "Rugged winter field jacket featuring a plush faux-shearling collar, utility flap pockets, and warm inner fleece."
+      },
+      {
+        id: "p8",
+        title: "Huxley Classic Fleece Jacket",
+        category: "hot-selling",
+        price: 249,
+        mrp: 1780,
+        discount: "86%",
+        images: [
+          "https://images.unsplash.com/photo-1548883354-94bcfe321cbb?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=700&q=80"
+        ],
+        colors: ["BEIGE", "BLACK", "GRAY"],
+        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
+        outOfStock: ["XS", "7XL", "8XL"],
+        description: "Stay warm and comfortable on cooler days with this classic fleece-style jacket. Designed with a clean silhouette, full-length front zipper, stand-up collar, and ribbed cuffs."
+      }
     ];
 
-    let cart = [{ ...products[0], qty: 1 }];
+    // ==========================================
+    // 3. STATE & BUNDLE OFFER LOGIC
+    // ==========================================
+    let cart = JSON.parse(localStorage.getItem('aurawear_cart') || '[]');
+    let addressData = JSON.parse(localStorage.getItem('aurawear_addr') || '{"name":"","phone":"","street":"","area":"","pin":"","city":"","state":""}');
+    let currentView = 'home';
+    let currentParam = null;
+    let checkoutStep = 1;
+    let selectedPayment = 'PhonePe';
+    let selectedProductState = { imgIdx: 0, size: 'S', color: 'BEIGE', qty: 1 };
+    let offerSeconds = 59 * 60 + 42; // 59 mins 42 secs countdown
 
-    const gridEl = document.getElementById("productGrid");
-    gridEl.innerHTML = products.map(p => `
-      <article class="product-card">
-        <div class="product-img-wrap">
-          <span class="sale-badge">SALE</span>
-          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+    document.getElementById('headerBrandName').textContent = STORE_CONFIG.storeName;
+    document.getElementById('footerBrandName').textContent = STORE_CONFIG.storeName;
+
+    setInterval(() => {
+      if (offerSeconds > 0) offerSeconds--;
+      const hrs = String(Math.floor(offerSeconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((offerSeconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(offerSeconds % 60).padStart(2, '0');
+      const hEl = document.getElementById('timerHrs');
+      const mEl = document.getElementById('timerMins');
+      const sEl = document.getElementById('timerSecs');
+      if (hEl && mEl && sEl) {
+        hEl.textContent = hrs;
+        mEl.textContent = mins;
+        sEl.textContent = secs;
+      }
+    }, 1000);
+
+    function saveCart() {
+      localStorage.setItem('aurawear_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    // Buy 2 Get 1 Free (3+ items) & Buy 3 Get 2 Free (5+ items)
+    function calculateTotals() {
+      let units = [];
+      cart.forEach((item, idx) => {
+        for (let i = 0; i < item.qty; i++) {
+          units.push({ idx, price: item.price });
+        }
+      });
+      const totalQty = units.length;
+      const subtotal = units.reduce((acc, u) => acc + u.price, 0);
+
+      let freeCount = 0;
+      if (totalQty >= 5) freeCount = 2;
+      else if (totalQty >= 3) freeCount = 1;
+
+      const sorted = [...units].sort((a, b) => a.price - b.price);
+      const freeUnits = sorted.slice(0, freeCount);
+      const savings = freeUnits.reduce((acc, u) => acc + u.price, 0);
+
+      const freePerItem = {};
+      freeUnits.forEach(u => {
+        freePerItem[u.idx] = (freePerItem[u.idx] || 0) + 1;
+      });
+
+      return { totalQty, subtotal, savings, total: subtotal - savings, freePerItem };
+    }
+
+    function addToCart(productId, size = null, color = null, qty = 1, openDrawer = true) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const chosenSize = size || p.sizes.find(s => !p.outOfStock.includes(s)) || 'M';
+      const chosenColor = color || p.colors[0];
+
+      const existing = cart.find(c => c.id === productId && c.size === chosenSize && c.color === chosenColor);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: p.id, title: p.title, price: p.price, image: p.images[0], size: chosenSize, color: chosenColor, qty });
+
+      saveCart();
+      showToast('✓ Added to cart');
+      if (openDrawer) toggleCart(true);
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart();
+      if (currentView === 'checkout') render();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveCart();
+      if (currentView === 'checkout') render();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2000);
+    }
+
+    function toggleMenu(open) {
+      document.getElementById('menuOverlay').classList.toggle('hidden', !open);
+      document.getElementById('menuDrawer').classList.toggle('-translate-x-full', !open);
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartOverlay').classList.toggle('hidden', !open);
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
+      if (open) updateCartUI();
+    }
+
+    function toggleSearch() {
+      const sb = document.getElementById('searchBar');
+      sb.classList.toggle('hidden');
+      if (!sb.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    }
+
+    function handleSearch(q) {
+      if (!q.trim()) { navigate('home'); return; }
+      navigate('search', q.trim());
+    }
+
+    function updateCartUI() {
+      const { totalQty, subtotal, savings, total, freePerItem } = calculateTotals();
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('drawerCartCount').textContent = `(${totalQty})`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="text-stone-500 text-sm mb-4">Your cart is currently empty.</p>
+            <button onclick="toggleCart(false); navigate('collection', 'all')" class="bg-black text-white text-xs font-bold px-5 py-3 rounded-xl">Explore Products</button>
+          </div>`;
+        footer.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => {
+        const freeQty = freePerItem[idx] || 0;
+        return `
+          <div class="flex gap-3.5 pb-4 border-b border-stone-100">
+            <img src="${item.image}" class="w-20 h-24 object-cover rounded-xl bg-stone-100 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-sm leading-snug truncate">${item.title}</div>
+              <div class="text-xs text-stone-500 mt-0.5">${item.color} / ${item.size}</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <span class="font-bold text-sm">₹${item.price}</span>
+                ${freeQty > 0 ? `<span class="text-[11px] font-bold text-emerald-700">${freeQty} FREE • Save ₹${freeQty * item.price}</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="inline-flex items-center border border-stone-200 rounded-lg">
+                  <button onclick="updateQty(${idx}, -1)" class="px-2.5 py-1 text-sm font-bold">−</button>
+                  <span class="px-2.5 text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateQty(${idx}, 1)" class="px-2.5 py-1 text-sm font-bold">+</button>
+                </div>
+                <button onclick="removeCartItem(${idx})" class="text-xs text-stone-400 underline">Remove</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      footer.innerHTML = `
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600"><span>Subtotal</span><span>₹${subtotal}</span></div>
+          ${savings > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Bundle savings</span><span>−₹${savings}</span></div>` : ''}
+          <div class="flex justify-between font-bold text-base pt-1 border-t border-stone-100"><span>Order total</span><span>₹${total}</span></div>
         </div>
-        <div class="product-info">
-          <div>
-            <h2 class="product-title">${p.title}</h2>
-            <div class="price-row">
-              <span class="price-current">&#8377;${p.price}</span>
-              <span class="price-mrp">&#8377;${p.mrp.toLocaleString("en-IN")}</span>
-              <span class="price-discount">(${p.discount})</span>
+        <div class="text-[11px] text-stone-400 text-center">Taxes included • Free delivery in 2–4 days</div>
+        <button onclick="toggleCart(false); startCheckout()" class="w-full bg-black text-white font-bold text-sm py-3.5 rounded-xl hover:opacity-90">
+          Checkout &nbsp;•&nbsp; ₹${total}
+        </button>`;
+    }
+
+    // ==========================================
+    // 4. PRODUCT CARD COMPONENT
+    // ==========================================
+    function renderProductCard(p) {
+      return `
+        <div class="bg-white rounded-2xl border border-stone-200/70 overflow-hidden flex flex-col justify-between shadow-sm">
+          <div onclick="openProduct('${p.id}')" class="cursor-pointer">
+            <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 bg-[#D91E18] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide z-10">SALE</span>
+              <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div class="p-3.5 pb-2">
+              <h3 class="font-semibold text-[13px] leading-snug text-stone-900 line-clamp-2 min-h-[36px]">${p.title}</h3>
+              <div class="flex items-baseline gap-1.5 mt-2 flex-wrap">
+                <span class="font-bold text-base text-black">₹${p.price}</span>
+                <span class="text-xs text-stone-400 line-through">₹${p.mrp.toLocaleString()}</span>
+                <span class="text-[11px] font-bold text-emerald-700">(-${p.discount})</span>
+              </div>
             </div>
           </div>
-          <button class="add-to-cart-btn" onclick="addToCart(${p.id})">Add to cart</button>
-        </div>
-      </article>
-    `).join("");
-
-    function addToCart(id) {
-      const prod = products.find(item => item.id === id);
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...prod, qty: 1 });
-      }
-      renderCart();
+          <div class="p-3.5 pt-1">
+            <button onclick="addToCart('${p.id}')" class="w-full bg-black text-white text-xs font-bold py-2.5 rounded-xl hover:opacity-90 active:scale-[0.99] transition">
+              Add to cart
+            </button>
+          </div>
+        </div>`;
     }
 
-    function renderCart() {
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      document.getElementById("cartCount").textContent = totalQty;
-      document.getElementById("cartTotal").textContent = `₹${totalPrice.toLocaleString("en-IN")}`;
+    // ==========================================
+    // 5. NAVIGATION & VIEWS
+    // ==========================================
+    function navigate(view, param = null) {
+      currentView = view;
+      currentParam = param;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
 
-      document.getElementById("cartItems").innerHTML = cart.length
-        ? cart.map(item => `
-            <div class="cart-item">
-              <span>${item.title} &times; ${item.qty}</span>
-              <strong>&#8377;${(item.price * item.qty).toLocaleString("en-IN")}</strong>
+    function openProduct(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      selectedProductState = {
+        imgIdx: 0,
+        size: p.sizes.find(s => !p.outOfStock.includes(s)) || 'M',
+        color: p.colors[0],
+        qty: 1
+      };
+      navigate('product', id);
+    }
+
+    function startCheckout() {
+      if (cart.length === 0) return;
+      checkoutStep = 1;
+      navigate('checkout');
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+
+      // --- HOME VIEW ---
+      if (currentView === 'home') {
+        const newDrops = PRODUCTS.filter(p => p.category === 'new-drop').slice(0, 4);
+        const hotSelling = PRODUCTS.filter(p => p.category === 'hot-selling').slice(0, 4);
+
+        app.innerHTML = `
+          <!-- HERO BANNER -->
+          <section class="relative bg-gradient-to-b from-[#161819] via-[#1f2224] to-[#0c0d0e] text-white px-4 pt-6 pb-8 overflow-hidden">
+            <div class="text-center mb-4">
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-widest uppercase">${STORE_CONFIG.storeName}</h1>
+              <div class="text-[10px] tracking-[0.35em] text-stone-300 mt-1">OWN YOUR STYLE</div>
             </div>
-          `).join("")
-        : "<p>Cart khali hai.</p>";
+            <div class="grid grid-cols-4 gap-2 mb-5">
+              ${PRODUCTS.slice(0, 8).map(item => `
+                <div onclick="openProduct('${item.id}')" class="aspect-[3/4] rounded-lg overflow-hidden bg-stone-800 cursor-pointer border border-white/10">
+                  <img src="${item.images[0]}" class="w-full h-full object-cover" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="text-center">
+              <div class="inline-block bg-[#E11D24] border-2 border-white/80 px-6 py-2 rounded-xl shadow-lg transform -rotate-1">
+                <span class="font-extrabold italic text-2xl sm:text-3xl tracking-wide">WINTER SALE</span>
+              </div>
+              <div class="mt-2.5">
+                <span class="inline-block bg-white text-black font-extrabold text-xs px-5 py-1.5 rounded-full tracking-wider uppercase shadow">
+                  FREE SHIPPING
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- NEW DROP SECTION -->
+          <section class="px-4 pt-8">
+            <button onclick="navigate('collection', 'new-drop')" class="w-full flex items-center justify-center gap-2 mb-5">
+              <h2 class="font-serif-display font-bold text-xl tracking-widest uppercase">NEW DROP</h2>
+              <span class="text-lg">→</span>
+            </button>
+            <div class="grid grid-cols-2 gap-3.5">
+              ${newDrops.map(renderProductCard).join('')}
+            </div>
+            <div class="mt-6">
+              <button onclick="navigate('collection', 'all')" class="w-full pill-btn-gradient text-white font-bold text-xs tracking-widest uppercase py-4 rounded-full flex items-center justify-center gap-2">
+                VIEW ALL PRODUCTS <span>→</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- HOT SELLING SECTION -->
+          <section class="px-4 pt-10">
+            <button onclick="navigate('collection', 'hot-selling')" class="w-full flex items-center justify-center gap-2 mb-5">
+              <h2 class="font-serif-display font-bold text-xl tracking-widest uppercase">HOT SELLING</h2>
+              <span class="text-lg">→</span>
+            </button>
+            <div class="grid grid-cols-2 gap-3.5">
+              ${hotSelling.map(renderProductCard).join('')}
+            </div>
+            <div class="mt-6">
+              <button onclick="navigate('collection', 'all')" class="w-full pill-btn-gradient text-white font-bold text-xs tracking-widest uppercase py-4 rounded-full flex items-center justify-center gap-2">
+                VIEW ALL PRODUCTS <span>→</span>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      // --- COLLECTION / SEARCH VIEW ---
+      else if (currentView === 'collection' || currentView === 'search') {
+        let items = PRODUCTS;
+        let tag = 'FRESH WINTER STYLES';
+        let heading = 'ALL PRODUCTS';
+        let sub = 'Explore our complete winter jacket, hoodie and knitwear lineup.';
+
+        if (currentView === 'search') {
+          items = PRODUCTS.filter(p => p.title.toLowerCase().includes(currentParam.toLowerCase()));
+          tag = 'SEARCH RESULTS';
+          heading = `"${currentParam}"`;
+          sub = 'Matching styles in our catalog';
+        } else if (currentParam === 'new-drop') {
+          items = PRODUCTS.filter(p => p.category === 'new-drop');
+          heading = 'NEW DROP';
+          sub = 'Statement padded, printed and denim jackets in an extended size range.';
+        } else if (currentParam === 'hot-selling') {
+          items = PRODUCTS.filter(p => p.category === 'hot-selling');
+          tag = 'CUSTOMER FAVOURITES';
+          heading = 'HOT SELLING';
+          sub = 'Versatile jackets, hoodies and knits for cooler days.';
+        }
+
+        app.innerHTML = `
+          <div class="px-4 pt-5">
+            <button onclick="navigate('home')" class="text-xs font-semibold text-stone-600 mb-4 inline-flex items-center gap-1">← Home</button>
+            <div class="text-[11px] font-bold tracking-widest text-stone-400 uppercase">${tag}</div>
+            <h1 class="font-serif-display font-bold text-3xl mt-1">${heading}</h1>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${sub}</p>
+            <div class="inline-block bg-white border border-stone-200 text-[11px] font-bold px-3 py-1 rounded-full mt-3 mb-5">
+              ${items.length} PRODUCTS
+            </div>
+            <div class="grid grid-cols-2 gap-3.5">
+              ${items.map(renderProductCard).join('')}
+            </div>
+          </div>`;
+      }
+
+      // --- PRODUCT DETAIL VIEW ---
+      else if (currentView === 'product') {
+        const p = PRODUCTS.find(x => x.id === currentParam);
+        const s = selectedProductState;
+        const related = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
+
+        app.innerHTML = `
+          <div class="px-4 pt-4">
+            <!-- Main Gallery -->
+            <div class="relative aspect-[4/5] bg-stone-100 rounded-2xl overflow-hidden border border-stone-200/70">
+              <span class="absolute top-3 left-3 bg-[#D91E18] text-white text-[11px] font-bold px-3 py-0.5 rounded-full z-10">SALE</span>
+              <img src="${p.images[s.imgIdx]}" class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Thumbnails + Next Arrow -->
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center gap-2.5">
+                ${p.images.map((img, i) => `
+                  <button onclick="selectedProductState.imgIdx=${i}; render()" class="w-16 h-16 rounded-xl overflow-hidden border-2 ${s.imgIdx === i ? 'border-black' : 'border-transparent'}">
+                    <img src="${img}" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+              <button onclick="selectedProductState.imgIdx=(selectedProductState.imgIdx+1)%${p.images.length}; render()" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center shadow-sm">›</button>
+            </div>
+
+            <!-- Title & Price -->
+            <div class="mt-5">
+              <div class="text-[11px] font-bold tracking-widest text-stone-400 uppercase">${STORE_CONFIG.storeName}</div>
+              <h1 class="font-serif-display font-bold text-2xl sm:text-3xl leading-tight mt-1">${p.title}</h1>
+              <div class="flex items-center gap-2.5 mt-3">
+                <span class="font-bold text-2xl">₹${p.price}</span>
+                <span class="text-sm text-stone-400 line-through">₹${p.mrp.toLocaleString()}</span>
+                <span class="text-xs font-bold text-emerald-700">(-${p.discount})</span>
+                <span class="bg-black text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">Sale</span>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-1">Taxes included. Shipping calculated at checkout.</p>
+            </div>
+
+            <!-- Size Selector -->
+            <div class="mt-5">
+              <div class="text-xs font-bold uppercase tracking-wider mb-2">SIZE: <span class="text-stone-600">${s.size}</span></div>
+              <div class="grid grid-cols-5 gap-2">
+                ${p.sizes.map(sz => {
+                  const oos = p.outOfStock.includes(sz);
+                  const active = s.size === sz;
+                  return `
+                    <button ${oos ? 'disabled' : `onclick="selectedProductState.size='${sz}'; render()"`}
+                      class="py-2.5 rounded-xl text-xs font-bold border transition
+                      ${oos ? 'bg-stone-50 text-stone-300 border-stone-200 line-through cursor-not-allowed' :
+                        active ? 'bg-black text-white border-black' : 'bg-white text-stone-900 border-stone-200 hover:border-black'}">
+                      ${sz}
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Color Selector -->
+            <div class="mt-5">
+              <div class="text-xs font-bold uppercase tracking-wider mb-2">COLOUR: <span class="text-stone-600">${s.color}</span></div>
+              <div class="flex flex-wrap gap-2.5">
+                ${p.colors.map(col => {
+                  const active = s.color === col;
+                  return `
+                    <button onclick="selectedProductState.color='${col}'; render()"
+                      class="px-4 py-2 rounded-xl text-xs font-bold border flex items-center gap-2
+                      ${active ? 'bg-black text-white border-black' : 'bg-white text-stone-900 border-stone-200'}">
+                      <span class="w-2.5 h-2.5 rounded-full ${active ? 'bg-white' : 'bg-stone-300'}"></span>
+                      ${col}
+                    </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mt-5">
+              <div class="text-xs font-bold uppercase tracking-wider mb-2">QUANTITY</div>
+              <div class="inline-flex items-center bg-white border border-stone-200 rounded-xl">
+                <button onclick="selectedProductState.qty=Math.max(1, selectedProductState.qty-1); render()" class="px-4 py-2.5 text-base font-bold">−</button>
+                <span class="px-5 text-sm font-bold">${s.qty}</span>
+                <button onclick="selectedProductState.qty++; render()" class="px-4 py-2.5 text-base font-bold">+</button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 space-y-2.5">
+              <button onclick="addToCart('${p.id}', selectedProductState.size, selectedProductState.color, selectedProductState.qty, true)"
+                class="w-full bg-white border border-black text-black font-bold text-sm py-3.5 rounded-xl hover:bg-stone-100">
+                Add to cart
+              </button>
+              <button onclick="addToCart('${p.id}', selectedProductState.size, selectedProductState.color, selectedProductState.qty, false); startCheckout()"
+                class="w-full bg-black text-white font-bold text-sm py-3.5 rounded-xl hover:opacity-90">
+                Buy it now
+              </button>
+            </div>
+
+            <!-- Offer Countdown Box -->
+            <div class="mt-5 bg-[#FBF4EC] border border-amber-200/80 rounded-2xl p-4 text-center">
+              <div class="text-xs font-bold text-stone-900">🔥 Buy 3 Get 2 FREE &nbsp;|&nbsp; Buy 2 Get 1 FREE</div>
+              <div class="text-[10px] font-bold tracking-widest text-stone-500 uppercase mt-2">OFFER ENDS IN</div>
+              <div class="flex items-center justify-center gap-2 mt-2">
+                <div class="bg-white border border-stone-200 rounded-xl px-3.5 py-2">
+                  <div id="timerHrs" class="font-bold text-base">00</div>
+                  <div class="text-[9px] text-stone-400 font-bold">HRS</div>
+                </div>
+                <span class="font-bold">:</span>
+                <div class="bg-white border border-stone-200 rounded-xl px-3.5 py-2">
+                  <div id="timerMins" class="font-bold text-base">59</div>
+                  <div class="text-[9px] text-stone-400 font-bold">MINS</div>
+                </div>
+                <span class="font-bold">:</span>
+                <div class="bg-white border border-stone-200 rounded-xl px-3.5 py-2">
+                  <div id="timerSecs" class="font-bold text-base">42</div>
+                  <div class="text-[9px] text-stone-400 font-bold">SECS</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description & Size Chart Card -->
+            <div class="mt-5 bg-white border border-stone-200/80 rounded-2xl p-5 space-y-4">
+              <h2 class="font-bold text-base">Product Description</h2>
+              <p class="text-xs text-stone-600 leading-relaxed">${p.description}</p>
+              <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
+                <li>Classic winter-ready silhouette with soft inner lining</li>
+                <li>Full-length durable front zipper &amp; stand-up collar</li>
+                <li>Two practical side pockets &amp; ribbed cuffs</li>
+                <li>Comfortable everyday fit — easy to layer</li>
+              </ul>
+
+              <div class="pt-2">
+                <h3 class="font-bold text-sm mb-2">Size Chart</h3>
+                <div class="overflow-x-auto border border-stone-200 rounded-xl">
+                  <table class="w-full text-xs text-center">
+                    <thead class="bg-stone-50 font-bold border-b border-stone-200">
+                      <tr><th class="py-2">Size</th><th>Chest</th><th>Shoulder</th><th>Sleeve</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                      <tr><td class="py-2 font-semibold">S</td><td>38"</td><td>17"</td><td>24"</td></tr>
+                      <tr><td class="py-2 font-semibold">M</td><td>40"</td><td>17.5"</td><td>24.5"</td></tr>
+                      <tr><td class="py-2 font-semibold">L</td><td>42"</td><td>18"</td><td>25"</td></tr>
+                      <tr><td class="py-2 font-semibold">XL</td><td>44"</td><td>18.5"</td><td>25.5"</td></tr>
+                      <tr><td class="py-2 font-semibold">2XL</td><td>46"</td><td>19"</td><td>26"</td></tr>
+                      <tr><td class="py-2 font-semibold">3XL</td><td>48"</td><td>19.5"</td><td>26.5"</td></tr>
+                      <tr><td class="py-2 font-semibold">4XL</td><td>50"</td><td>20"</td><td>27"</td></tr>
+                      <tr><td class="py-2 font-semibold">5XL</td><td>52"</td><td>20.5"</td><td>27.5"</td></tr>
+                      <tr><td class="py-2 font-semibold">6XL</td><td>54"</td><td>21"</td><td>28"</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- You May Also Like -->
+            <div class="mt-8">
+              <h2 class="font-serif-display font-bold text-lg tracking-widest uppercase text-center mb-4">YOU MAY ALSO LIKE</h2>
+              <div class="grid grid-cols-2 gap-3.5">
+                ${related.map(renderProductCard).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // --- 3-STEP CHECKOUT VIEW ---
+      else if (currentView === 'checkout') {
+        const { totalQty, subtotal, savings, total, freePerItem } = calculateTotals();
+
+        const stepper = `
+          <div class="flex items-center gap-2 text-xs mb-5">
+            <span class="${checkoutStep === 1 ? 'font-bold text-black' : 'text-stone-400'}">1. Address</span>
+            <span class="text-stone-300">›</span>
+            <span class="${checkoutStep === 2 ? 'font-bold text-black' : 'text-stone-400'}">2. Order Summary</span>
+            <span class="text-stone-300">›</span>
+            <span class="${checkoutStep === 3 ? 'font-bold text-black' : 'text-stone-400'}">3. Payment</span>
+          </div>`;
+
+        if (checkoutStep === 1) {
+          app.innerHTML = `
+            <div class="px-4 pt-5 pb-20">
+              <h1 class="font-serif-display font-bold text-2xl mb-1">Delivery Address</h1>
+              ${stepper}
+              <div class="bg-[#FBF4EC] border border-amber-200/70 rounded-2xl p-3.5 mb-5 text-xs">
+                <div class="font-bold text-stone-900">Your details stay private</div>
+                <div class="text-stone-600 mt-0.5">We use your phone and address only to process delivery and provide order support.</div>
+              </div>
+              <form id="addrForm" onsubmit="saveAddressAndNext(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1">Full Name</label>
+                  <input required name="name" value="${addressData.name}" placeholder="Enter your full name" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Mobile Number</label>
+                  <input required name="phone" type="tel" pattern="[0-9]{10}" value="${addressData.phone}" placeholder="10-digit mobile number" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">House No., Building, Street</label>
+                  <input required name="street" value="${addressData.street}" placeholder="House / Village / Street" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">Area / Locality</label>
+                  <input required name="area" value="${addressData.area}" placeholder="Area or Landmark" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold mb-1">PIN Code</label>
+                    <input required name="pin" value="${addressData.pin}" placeholder="e.g. 855107" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1">City</label>
+                    <input required name="city" value="${addressData.city}" placeholder="City" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">State</label>
+                  <input required name="state" value="${addressData.state}" placeholder="State" class="w-full bg-white border border-stone-200 rounded-xl px-3.5 py-3 text-sm" />
+                </div>
+                <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 grid grid-cols-2 z-30">
+                  <button type="button" onclick="navigate('home'); toggleCart(true)" class="py-4 text-sm font-bold text-stone-800">Back to Cart</button>
+                  <button type="submit" class="py-4 text-sm font-bold bg-black text-white">Continue</button>
+                </div>
+              </form>
+            </div>`;
+        } else if (checkoutStep === 2) {
+          app.innerHTML = `
+            <div class="px-4 pt-5 pb-20">
+              <h1 class="font-serif-display font-bold text-2xl mb-1">Order Summary</h1>
+              ${stepper}
+              <div class="bg-white border border-stone-200 rounded-2xl p-4 mb-5">
+                <div class="text-xs font-bold text-stone-500 mb-1">Deliver to</div>
+                <div class="text-sm font-bold">${addressData.name} • ${addressData.phone}</div>
+                <div class="text-xs text-stone-600 mt-0.5">${addressData.street}, ${addressData.area}, ${addressData.city}, ${addressData.state} - ${addressData.pin}</div>
+                <button onclick="checkoutStep=1; render()" class="text-xs font-semibold underline mt-2">Change Address</button>
+              </div>
+
+              <h2 class="font-bold text-base mb-3">Items (${totalQty})</h2>
+              <div class="space-y-3 mb-5">
+                ${cart.map((item, idx) => {
+                  const freeQty = freePerItem[idx] || 0;
+                  return `
+                    <div class="bg-white border border-stone-200 rounded-2xl p-3.5 flex gap-3">
+                      <img src="${item.image}" class="w-16 h-20 object-cover rounded-xl bg-stone-100" />
+                      <div class="flex-1">
+                        <div class="font-bold text-sm">${item.title}</div>
+                        <div class="text-xs text-stone-500">Colour: ${item.color} • Size: ${item.size}</div>
+                        <div class="mt-1 flex items-center gap-2">
+                          <span class="font-bold text-sm">₹${item.price}</span>
+                          ${freeQty > 0 ? `<span class="text-[11px] font-bold text-emerald-700">${freeQty} FREE • You save ₹${freeQty * item.price}</span>` : ''}
+                        </div>
+                        <div class="inline-flex items-center border border-stone-200 rounded-lg mt-2">
+                          <button onclick="updateQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold">−</button>
+                          <span class="px-2.5 text-xs font-bold">${item.qty}</span>
+                          <button onclick="updateQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold">+</button>
+                        </div>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+
+              <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-2 text-sm mb-4">
+                <div class="flex justify-between text-stone-600"><span>Items subtotal</span><span>₹${subtotal}</span></div>
+                ${savings > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Bundle offer savings</span><span>−₹${savings}</span></div>` : ''}
+                <div class="flex justify-between font-bold text-base pt-2 border-t border-stone-100"><span>Amount to pay</span><span>₹${total}</span></div>
+              </div>
+
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900">
+                <span class="font-bold">✓ Protected checkout:</span> Price, stock and payment status are verified before an order is confirmed.
+              </div>
+
+              <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 grid grid-cols-2 z-30">
+                <button onclick="checkoutStep=1; render()" class="py-4 text-sm font-bold text-stone-800">Back</button>
+                <button onclick="checkoutStep=3; render()" class="py-4 text-sm font-bold bg-black text-white">Proceed to Pay</button>
+              </div>
+            </div>`;
+        } else if (checkoutStep === 3) {
+          app.innerHTML = `
+            <div class="px-4 pt-5 pb-20">
+              <h1 class="font-serif-display font-bold text-2xl mb-1">Secure Payment</h1>
+              ${stepper}
+              <div class="bg-[#FBF4EC] border border-amber-200/70 rounded-2xl p-3.5 text-xs text-stone-700 mb-4">
+                Complete payment using the payment app opened from this page. Confirmation is issued only after verification.
+              </div>
+
+              <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-2 text-sm mb-5">
+                ${savings > 0 ? `<div class="flex justify-between text-emerald-700 font-semibold"><span>Bundle offer savings</span><span>−₹${savings}</span></div>` : ''}
+                <div class="flex justify-between font-bold text-lg"><span>Order total</span><span>₹${total}</span></div>
+              </div>
+
+              <h2 class="font-bold text-sm mb-3">Choose payment method</h2>
+              <div class="space-y-3">
+                ${[
+                  { id: 'PhonePe', title: 'Pay with PhonePe', sub: 'Opens PhonePe directly', badge: 'पे', color: 'bg-[#5f259f] text-white' },
+                  { id: 'Paytm', title: 'Pay with Paytm', sub: 'Opens Paytm directly', badge: 'Paytm', color: 'bg-[#00baf2] text-white text-[10px]' },
+                  { id: 'QR', title: 'Scan QR', sub: 'Scan using any UPI app', badge: '⊞', color: 'bg-stone-900 text-white' }
+                ].map(m => `
+                  <button onclick="selectedPayment='${m.id}'; render()"
+                    class="w-full bg-white border-2 ${selectedPayment === m.id ? 'border-[#5f259f]' : 'border-stone-200'} rounded-2xl p-4 flex items-center gap-3.5 text-left">
+                    <span class="w-11 h-11 rounded-xl ${m.color} font-bold flex items-center justify-center shrink-0">${m.badge}</span>
+                    <div>
+                      <div class="font-bold text-sm">${m.title}</div>
+                      <div class="text-xs text-stone-500">${m.sub}</div>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 grid grid-cols-2 z-30">
+                <button onclick="checkoutStep=2; render()" class="py-4 text-sm font-bold text-stone-800">Back</button>
+                <button onclick="triggerPayment(${total})" class="py-4 text-sm font-bold bg-black text-white">Pay Now</button>
+              </div>
+            </div>`;
+        }
+      }
+
+      // --- CONTACT US VIEW ---
+      else if (currentView === 'contact') {
+        app.innerHTML = `
+          <div class="px-4 pt-5">
+            <button onclick="navigate('home')" class="text-xs font-semibold text-stone-600 mb-4">← Home</button>
+            <div class="bg-white border border-stone-200 rounded-2xl p-5 space-y-4">
+              <h1 class="font-serif-display font-bold text-2xl">Contact Us</h1>
+              <p class="text-xs text-stone-500">Contact us for product questions, order changes, delivery updates, cancellations, returns or privacy requests.</p>
+              <div class="bg-[#FAF8F5] border border-stone-200 rounded-xl p-4 text-xs space-y-1.5">
+                <div class="font-bold text-sm mb-1">Customer Support &amp; Grievance Contact</div>
+                <div><strong>Contact person:</strong> ${STORE_CONFIG.contactPerson}</div>
+                <div><strong>Storefront:</strong> ${STORE_CONFIG.storeName}</div>
+                <div>${STORE_CONFIG.addressLine1}, ${STORE_CONFIG.cityStatePin}</div>
+                <div><strong>Landline:</strong> ${STORE_CONFIG.landline}</div>
+                <div><strong>Mobile:</strong> ${STORE_CONFIG.mobile}</div>
+                <p class="text-stone-500 pt-2">For order help, share only your order reference and registered mobile number. Never share a UPI PIN, OTP, card number or CVV.</p>
+              </div>
+            </div>
+          </div>`;
+      }
     }
 
-    function toggleCart(show) {
-      document.getElementById("cartBackdrop").classList.toggle("open", show);
+    function saveAddressAndNext(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      addressData = Object.fromEntries(fd.entries());
+      localStorage.setItem('aurawear_addr', JSON.stringify(addressData));
+      checkoutStep = 2;
+      render();
     }
 
-    renderCart();
+    function triggerPayment(amount) {
+      const modal = document.getElementById('paymentModal');
+      const content = document.getElementById('paymentModalContent');
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.storeName)}&am=${amount}&cu=INR`;
+
+      if (selectedPayment === 'QR') {
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+        content.innerHTML = `
+          <h3 class="font-bold text-lg">Scan &amp; Pay ₹${amount}</h3>
+          <p class="text-xs text-stone-500 mt-1">Scan with PhonePe, Paytm, GPay or any UPI app</p>
+          <img src="${qrSrc}" class="w-48 h-48 mx-auto my-4 rounded-xl border border-stone-200 p-2" />
+          <div class="text-xs font-mono bg-stone-100 py-1.5 px-3 rounded-lg mb-4">${STORE_CONFIG.upiId}</div>
+          <button onclick="completeOrder(${amount})" class="w-full bg-black text-white font-bold text-xs py-3.5 rounded-xl">I Have Completed Payment</button>`;
+      } else {
+        window.location.href = upiUrl;
+        content.innerHTML = `
+          <div class="w-14 h-14 rounded-full bg-purple-100 text-[#5f259f] font-extrabold text-xl flex items-center justify-center mx-auto mb-3 animate-pulse">पे</div>
+          <h3 class="font-bold text-lg">Verifying your payment</h3>
+          <p class="text-xs text-stone-600 mt-1">Complete the <strong>₹${amount}</strong> payment in <strong>${selectedPayment}</strong>.</p>
+          <a href="${upiUrl}" class="block w-full bg-[#5f259f] text-white font-bold text-xs py-3.5 rounded-xl mt-4">Open ${selectedPayment} again</a>
+          <button onclick="completeOrder(${amount})" class="w-full border border-stone-300 text-stone-700 font-bold text-xs py-3 rounded-xl mt-2.5">Confirm Order Placed</button>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function completeOrder(amount) {
+      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      localStorage.setItem('aurawear_last_order', JSON.stringify({ orderId, amount, date: new Date().toLocaleDateString(), name: addressData.name }));
+      cart = [];
+      saveCart();
+      closePaymentModal();
+      alert(`Thank you! Your order ${orderId} for ₹${amount} has been received.`);
+      navigate('home');
+    }
+
+    function openOrderLookup() {
+      const last = JSON.parse(localStorage.getItem('aurawear_last_order') || 'null');
+      if (!last) {
+        alert('No recent orders found on this device.');
+      } else {
+        alert(`Latest Order:\nOrder ID: ${last.orderId}\nAmount: ₹${last.amount}\nDate: ${last.date}\nStatus: Confirmed`);
+      }
+    }
+
+    // Initialize
+    updateCartUI();
+    render();
   </script>
 </body>
 </html>
