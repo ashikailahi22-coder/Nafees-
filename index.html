@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinterAura — Hot Selling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f9f7f2;
+      --bg-card: #ffffff;
+      --bg-footer: #f7f4ed;
+      --ink-dark: #111111;
+      --ink-body: #222222;
+      --ink-muted: #666666;
+      --ink-strike: #999999;
+      --accent-red: #d9232e;
+      --accent-green: #16794c;
+      --pill-beige: #efe8d8;
+      --border-light: #e5e2dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-body);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mobile-first container centered on desktop */
+    .store-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Announcement Bar */
+    .announcement-bar {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 12px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: #ffffff;
+      border-bottom: 1px solid #eceae4;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left,
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2px;
+    }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.8;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-dark);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: #111111;
+      color: #ffffff;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "✦";
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      font-size: 9px;
+      color: #111111;
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -7px;
+      background-color: #111111;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 16px 14px 28px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      margin-bottom: 14px;
+    }
+
+    .collection-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #3a3a3a;
+      margin-bottom: 4px;
+    }
+
+    .collection-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.4px;
+      color: var(--ink-dark);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .collection-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .product-count-pill {
+      display: inline-block;
+      background-color: var(--pill-beige);
+      color: #3b3529;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #efede7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1.08;
+      background-color: #efede8;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 5px;
+    }
+
+    .product-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .price-current {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .price-mrp {
+      font-size: 11px;
+      color: var(--ink-strike);
+      text-decoration: line-through;
+    }
+
+    .price-discount {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #2b2b2b;
+    }
+
+    .add-to-cart-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-light);
+      padding: 28px 18px 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: #3a3a3a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-trust {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    /* Simple Cart Modal */
+    .cart-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .cart-modal-backdrop.open {
+      display: flex;
+    }
+
+    .cart-modal {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 16px 16px 0 0;
+      padding: 20px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .cart-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f3f3;
+      font-size: 13px;
+    }
+
+    .cart-total {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="store-shell">
+    <!-- Top Bar -->
+    <div class="announcement-bar">
+      BUY 3 GET 2 FREE &bull; BUY 2 GET 1 FREE
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-left">
+        <button class="icon-btn" aria-label="Menu" onclick="alert('Menu clicked')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <button class="icon-btn" aria-label="Search" onclick="alert('Search clicked')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+
+      <a href="#" class="brand-logo">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">WinterAura</span>
+      </a>
+
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Account" onclick="alert('Account clicked')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20 21a8 8 0 0 0-16 0" />
+            <circle cx="12" cy="8" r="4" />
+          </svg>
+        </button>
+        <button class="icon-btn" aria-label="Cart" onclick="toggleCart(true)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="cart-badge" id="cartCount">1</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Collection Section -->
+    <main class="main-content">
+      <a href="#" class="breadcrumb">&larr; Home</a>
+      <div class="collection-kicker">CUSTOMER FAVOURITES</div>
+      <h1 class="collection-title">HOT SELLING</h1>
+      <p class="collection-subtitle">Versatile jackets, hoodies and knits for cooler days.</p>
+      <div class="product-count-pill">15 PRODUCTS</div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-name">WinterAura</span>
+      </div>
+      <p class="footer-tagline">Everyday clothing, made simple.</p>
+
+      <div class="footer-links">
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#returns">Returns &amp; Refunds</a>
+        <a href="#shipping">Shipping</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-trust">
+        Secure shopping &middot; Honest product information
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cart Drawer Modal -->
+  <div class="cart-modal-backdrop" id="cartBackdrop" onclick="if(event.target===this) toggleCart(false)">
+    <div class="cart-modal">
+      <div class="cart-modal-header">
+        <strong>Your Cart</strong>
+        <button class="icon-btn" onclick="toggleCart(false)">&#10005;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Screenshot se liye gaye products (apne image URLs yahan replace karein)
+    const products = [
+      { id: 1, title: "Classic Comfort Knit", price: 299, mrp: 1098, discount: "-73%", img: "https://via.placeholder.com/400x430/e8e6e1/222222?text=Classic+Comfort+Knit" },
+      { id: 2, title: "Marseille Classic Wool Cardigan", price: 269, mrp: 1480, discount: "-82%", img: "https://via.placeholder.com/400x430/444444/ffffff?text=Wool+Cardigan" },
+      { id: 3, title: "Kingswell Classic Shearling Jacket", price: 299, mrp: 1640, discount: "-82%", img: "https://via.placeholder.com/400x430/4a5338/ffffff?text=Shearling+Jacket" },
+      { id: 4, title: "Huxley Classic Fleece Jacket", price: 249, mrp: 1780, discount: "-86%", img: "https://via.placeholder.com/400x430/6b5239/ffffff?text=Fleece+Jacket" },
+      { id: 5, title: "Alpine Classic Quilted Hoodie", price: 239, mrp: 1490, discount: "-84%", img: "https://via.placeholder.com/400x430/dcdcdc/222222?text=Quilted+Hoodie" },
+      { id: 6, title: "Armand Classic Jacket", price: 249, mrp: 1250, discount: "-80%", img: "https://via.placeholder.com/400x430/c49a6c/222222?text=Armand+Jacket" },
+      { id: 7, title: "Ashwick Classic Quilted Jacket", price: 249, mrp: 1498, discount: "-83%", img: "https://via.placeholder.com/400x430/556358/ffffff?text=Quilted+Jacket" },
+      { id: 8, title: "Cameron Classic Down Jacket", price: 259, mrp: 1340, discount: "-81%", img: "https://via.placeholder.com/400x430/243242/ffffff?text=Down+Jacket" },
+      { id: 9, title: "Dallas Classic Jacket", price: 259, mrp: 1240, discount: "-79%", img: "https://via.placeholder.com/400x430/cbb58f/222222?text=Dallas+Jacket" },
+      { id: 10, title: "Eclipse Classic Corduroy Hoodie", price: 239, mrp: 1490, discount: "-84%", img: "https://via.placeholder.com/400x430/3c648c/ffffff?text=Corduroy+Hoodie" },
+      { id: 11, title: "Halifax Classic Fleece Jacket", price: 239, mrp: 1470, discount: "-84%", img: "https://via.placeholder.com/400x430/c9c2b4/222222?text=Halifax+Fleece" },
+      { id: 12, title: "Halston Classic Down Jacket", price: 279, mrp: 1240, discount: "-78%", img: "https://via.placeholder.com/400x430/473d31/ffffff?text=Halston+Down" },
+      { id: 13, title: "Hudson Classic Denim Jacket", price: 289, mrp: 1340, discount: "-78%", img: "https://via.placeholder.com/400x430/4a6782/ffffff?text=Denim+Jacket" },
+      { id: 14, title: "Nordic Classic Down Jacket", price: 289, mrp: 1340, discount: "-78%", img: "https://via.placeholder.com/400x430/4c5848/ffffff?text=Nordic+Down" },
+      { id: 15, title: "Ravenlock Classic Winter Jacket", price: 269, mrp: 1260, discount: "-79%", img: "https://via.placeholder.com/400x430/b8a484/222222?text=Ravenlock+Jacket" }
+    ];
+
+    let cart = [{ ...products[0], qty: 1 }];
+
+    const gridEl = document.getElementById("productGrid");
+    gridEl.innerHTML = products.map(p => `
+      <article class="product-card">
+        <div class="product-img-wrap">
+          <span class="sale-badge">SALE</span>
+          <img src="${p.img}" alt="${p.title}" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div>
+            <h2 class="product-title">${p.title}</h2>
+            <div class="price-row">
+              <span class="price-current">&#8377;${p.price}</span>
+              <span class="price-mrp">&#8377;${p.mrp.toLocaleString("en-IN")}</span>
+              <span class="price-discount">(${p.discount})</span>
+            </div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(${p.id})">Add to cart</button>
+        </div>
+      </article>
+    `).join("");
+
+    function addToCart(id) {
+      const prod = products.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = `₹${totalPrice.toLocaleString("en-IN")}`;
+
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(item => `
+            <div class="cart-item">
+              <span>${item.title} &times; ${item.qty}</span>
+              <strong>&#8377;${(item.price * item.qty).toLocaleString("en-IN")}</strong>
+            </div>
+          `).join("")
+        : "<p>Cart khali hai.</p>";
+    }
+
+    function toggleCart(show) {
+      document.getElementById("cartBackdrop").classList.toggle("open", show);
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
