@@ -191,7 +191,7 @@
     // ==========================================
     const STORE_CONFIG = {
       storeName: "AuraWear",
-      upiId: "BHARATPE.8H0B1Y2T8N59497@fbpe", // <-- Yahan apna asli UPI ID dalein
+      upiId: "BHARATPE.8H0B1Y2T8N59497@fbpe",
       contactPerson: "Store Support Team",
       addressLine1: "Main Market Road",
       cityStatePin: "Kishanganj, Bihar 855107",
@@ -345,7 +345,8 @@
     let checkoutStep = 1;
     let selectedPayment = 'PhonePe';
     let selectedProductState = { imgIdx: 0, size: 'S', color: 'BEIGE', qty: 1 };
-    let offerSeconds = 59 * 60 + 42; // 59 mins 42 secs countdown
+    let offerSeconds = 59 * 60 + 42;
+    let currentOrderId = null;
 
     document.getElementById('headerBrandName').textContent = STORE_CONFIG.storeName;
     document.getElementById('footerBrandName').textContent = STORE_CONFIG.storeName;
@@ -370,7 +371,6 @@
       updateCartUI();
     }
 
-    // Buy 2 Get 1 Free (3+ items) & Buy 3 Get 2 Free (5+ items)
     function calculateTotals() {
       let units = [];
       cart.forEach((item, idx) => {
@@ -395,6 +395,10 @@
       });
 
       return { totalQty, subtotal, savings, total: subtotal - savings, freePerItem };
+    }
+
+    function getCartTotal() {
+      return calculateTotals().total;
     }
 
     function addToCart(productId, size = null, color = null, qty = 1, openDrawer = true) {
@@ -566,13 +570,11 @@
     function render() {
       const app = document.getElementById('app');
 
-      // --- HOME VIEW ---
       if (currentView === 'home') {
         const newDrops = PRODUCTS.filter(p => p.category === 'new-drop').slice(0, 4);
         const hotSelling = PRODUCTS.filter(p => p.category === 'hot-selling').slice(0, 4);
 
         app.innerHTML = `
-          <!-- HERO BANNER -->
           <section class="relative bg-gradient-to-b from-[#161819] via-[#1f2224] to-[#0c0d0e] text-white px-4 pt-6 pb-8 overflow-hidden">
             <div class="text-center mb-4">
               <h1 class="text-2xl sm:text-3xl font-extrabold tracking-widest uppercase">${STORE_CONFIG.storeName}</h1>
@@ -597,7 +599,6 @@
             </div>
           </section>
 
-          <!-- NEW DROP SECTION -->
           <section class="px-4 pt-8">
             <button onclick="navigate('collection', 'new-drop')" class="w-full flex items-center justify-center gap-2 mb-5">
               <h2 class="font-serif-display font-bold text-xl tracking-widest uppercase">NEW DROP</h2>
@@ -613,7 +614,6 @@
             </div>
           </section>
 
-          <!-- HOT SELLING SECTION -->
           <section class="px-4 pt-10">
             <button onclick="navigate('collection', 'hot-selling')" class="w-full flex items-center justify-center gap-2 mb-5">
               <h2 class="font-serif-display font-bold text-xl tracking-widest uppercase">HOT SELLING</h2>
@@ -631,7 +631,6 @@
         `;
       }
 
-      // --- COLLECTION / SEARCH VIEW ---
       else if (currentView === 'collection' || currentView === 'search') {
         let items = PRODUCTS;
         let tag = 'FRESH WINTER STYLES';
@@ -669,7 +668,6 @@
           </div>`;
       }
 
-      // --- PRODUCT DETAIL VIEW ---
       else if (currentView === 'product') {
         const p = PRODUCTS.find(x => x.id === currentParam);
         const s = selectedProductState;
@@ -677,13 +675,11 @@
 
         app.innerHTML = `
           <div class="px-4 pt-4">
-            <!-- Main Gallery -->
             <div class="relative aspect-[4/5] bg-stone-100 rounded-2xl overflow-hidden border border-stone-200/70">
               <span class="absolute top-3 left-3 bg-[#D91E18] text-white text-[11px] font-bold px-3 py-0.5 rounded-full z-10">SALE</span>
               <img src="${p.images[s.imgIdx]}" class="w-full h-full object-cover" />
             </div>
 
-            <!-- Thumbnails + Next Arrow -->
             <div class="flex items-center justify-between mt-3">
               <div class="flex items-center gap-2.5">
                 ${p.images.map((img, i) => `
@@ -695,7 +691,6 @@
               <button onclick="selectedProductState.imgIdx=(selectedProductState.imgIdx+1)%${p.images.length}; render()" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center shadow-sm">›</button>
             </div>
 
-            <!-- Title & Price -->
             <div class="mt-5">
               <div class="text-[11px] font-bold tracking-widest text-stone-400 uppercase">${STORE_CONFIG.storeName}</div>
               <h1 class="font-serif-display font-bold text-2xl sm:text-3xl leading-tight mt-1">${p.title}</h1>
@@ -708,7 +703,6 @@
               <p class="text-[11px] text-stone-500 mt-1">Taxes included. Shipping calculated at checkout.</p>
             </div>
 
-            <!-- Size Selector -->
             <div class="mt-5">
               <div class="text-xs font-bold uppercase tracking-wider mb-2">SIZE: <span class="text-stone-600">${s.size}</span></div>
               <div class="grid grid-cols-5 gap-2">
@@ -726,7 +720,6 @@
               </div>
             </div>
 
-            <!-- Color Selector -->
             <div class="mt-5">
               <div class="text-xs font-bold uppercase tracking-wider mb-2">COLOUR: <span class="text-stone-600">${s.color}</span></div>
               <div class="flex flex-wrap gap-2.5">
@@ -743,7 +736,6 @@
               </div>
             </div>
 
-            <!-- Quantity -->
             <div class="mt-5">
               <div class="text-xs font-bold uppercase tracking-wider mb-2">QUANTITY</div>
               <div class="inline-flex items-center bg-white border border-stone-200 rounded-xl">
@@ -753,7 +745,6 @@
               </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="mt-6 space-y-2.5">
               <button onclick="addToCart('${p.id}', selectedProductState.size, selectedProductState.color, selectedProductState.qty, true)"
                 class="w-full bg-white border border-black text-black font-bold text-sm py-3.5 rounded-xl hover:bg-stone-100">
@@ -765,7 +756,6 @@
               </button>
             </div>
 
-            <!-- Offer Countdown Box -->
             <div class="mt-5 bg-[#FBF4EC] border border-amber-200/80 rounded-2xl p-4 text-center">
               <div class="text-xs font-bold text-stone-900">🔥 Buy 3 Get 2 FREE &nbsp;|&nbsp; Buy 2 Get 1 FREE</div>
               <div class="text-[10px] font-bold tracking-widest text-stone-500 uppercase mt-2">OFFER ENDS IN</div>
@@ -787,7 +777,6 @@
               </div>
             </div>
 
-            <!-- Description & Size Chart Card -->
             <div class="mt-5 bg-white border border-stone-200/80 rounded-2xl p-5 space-y-4">
               <h2 class="font-bold text-base">Product Description</h2>
               <p class="text-xs text-stone-600 leading-relaxed">${p.description}</p>
@@ -821,7 +810,6 @@
               </div>
             </div>
 
-            <!-- You May Also Like -->
             <div class="mt-8">
               <h2 class="font-serif-display font-bold text-lg tracking-widest uppercase text-center mb-4">YOU MAY ALSO LIKE</h2>
               <div class="grid grid-cols-2 gap-3.5">
@@ -831,7 +819,6 @@
           </div>`;
       }
 
-      // --- 3-STEP CHECKOUT VIEW ---
       else if (currentView === 'checkout') {
         const { totalQty, subtotal, savings, total, freePerItem } = calculateTotals();
 
@@ -975,13 +962,12 @@
 
               <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 grid grid-cols-2 z-30">
                 <button onclick="checkoutStep=2; render()" class="py-4 text-sm font-bold text-stone-800">Back</button>
-                <button onclick="triggerPayment(${total})" class="py-4 text-sm font-bold bg-black text-white">Pay Now</button>
+                <button onclick="triggerPayment(selectedPayment)" class="py-4 text-sm font-bold bg-black text-white">Pay Now</button>
               </div>
             </div>`;
         }
       }
 
-      // --- CONTACT US VIEW ---
       else if (currentView === 'contact') {
         app.innerHTML = `
           <div class="px-4 pt-5">
@@ -1012,32 +998,37 @@
       render();
     }
 
-function triggerPayment(method) {
-  const upiId = encodeURIComponent(STORE_CONFIG.upiId);
-  const storeName = encodeURIComponent(STORE_CONFIG.storeName);
-  const amount = encodeURIComponent(getCartTotal());
-  const txnNote = encodeURIComponent(`Order-${currentOrderId || Date.now()}`);
-
-  const query = `pa=${upiId}&pn=${storeName}&am=${amount}&cu=INR&tn=${txnNote}`;
-  const genericUpiUrl = `upi://pay?${query}`;
-
-  let targetUrl = genericUpiUrl;
-  if (method === 'phonepe') {
-    targetUrl = `phonepe://pay?${query}`;
-  } else if (method === 'paytm') {
-    targetUrl = `paytmmp://pay?${query}`;
-  }
-
-  window.location.href = targetUrl;
-
-  if (method !== 'qr') {
-    setTimeout(() => {
-      if (!document.hidden) {
-        window.location.href = genericUpiUrl;
+    function triggerPayment(method = 'phonepe') {
+      const normalizedMethod = String(method || selectedPayment || 'phonepe').toLowerCase();
+      if (!currentOrderId) {
+        currentOrderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
       }
-    }, 1200);
-  }
 
+      const upiId = encodeURIComponent(STORE_CONFIG.upiId);
+      const storeName = encodeURIComponent(STORE_CONFIG.storeName);
+      const amount = encodeURIComponent(getCartTotal());
+      const txnNote = encodeURIComponent(`Order-${currentOrderId}`);
+
+      const query = `pa=${upiId}&pn=${storeName}&am=${amount}&cu=INR&tn=${txnNote}`;
+      const genericUpiUrl = `upi://pay?${query}`;
+
+      let targetUrl = genericUpiUrl;
+      if (normalizedMethod === 'phonepe') {
+        targetUrl = `phonepe://pay?${query}`;
+      } else if (normalizedMethod === 'paytm') {
+        targetUrl = `paytmmp://pay?${query}`;
+      }
+
+      window.location.href = targetUrl;
+
+      if (normalizedMethod !== 'qr') {
+        setTimeout(() => {
+          if (!document.hidden) {
+            window.location.href = genericUpiUrl;
+          }
+        }, 1200);
+      }
+    }
 
     function closePaymentModal() {
       const modal = document.getElementById('paymentModal');
@@ -1045,9 +1036,10 @@ function triggerPayment(method) {
       modal.classList.remove('flex');
     }
 
-    function completeOrder(amount) {
-      const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+    function completeOrder(amount = getCartTotal()) {
+      const orderId = currentOrderId || ('ORD-' + Math.floor(100000 + Math.random() * 900000));
       localStorage.setItem('aurawear_last_order', JSON.stringify({ orderId, amount, date: new Date().toLocaleDateString(), name: addressData.name }));
+      currentOrderId = null;
       cart = [];
       saveCart();
       closePaymentModal();
