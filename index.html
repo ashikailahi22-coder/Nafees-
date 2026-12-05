@@ -80,7 +80,7 @@
     <!-- Expandable Search Bar -->
     <div id="searchBar" class="hidden border-t border-stone-200 bg-white px-4 py-2.5">
       <div class="max-w-3xl mx-auto flex items-center gap-2">
-        <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search jackets, knits, hoodies..." class="w-full text-sm bg-stone-100 rounded-xl px-3.5 py-2 outline-none focus:ring-1 focus:ring-black" />
+        <input id="searchInput" type="text" oninput="handleSearch(this.value)" placeholder="Search shirts, checks, olive, embroidered..." class="w-full text-sm bg-stone-100 rounded-xl px-3.5 py-2 outline-none focus:ring-1 focus:ring-black" />
         <button onclick="toggleSearch()" class="text-xs font-semibold text-stone-500 px-2">Close</button>
       </div>
     </div>
@@ -124,14 +124,14 @@
           <span class="w-8 h-8 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">01</span>
           <div>
             <div class="font-bold text-sm group-hover:underline">New Drop</div>
-            <div class="text-xs text-stone-500">Statement padded, printed and denim jackets</div>
+            <div class="text-xs text-stone-500">Washed, embroidered, brush print &amp; border shirts</div>
           </div>
         </button>
         <button onclick="toggleMenu(false); navigate('collection', 'hot-selling')" class="w-full flex items-start gap-3.5 text-left group">
           <span class="w-8 h-8 rounded-full bg-black text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">02</span>
           <div>
             <div class="font-bold text-sm group-hover:underline">Hot Selling</div>
-            <div class="text-xs text-stone-500">Jackets, hoodies and knits for cooler days</div>
+            <div class="text-xs text-stone-500">Black textured, check plaid &amp; olive casual shirts</div>
           </div>
         </button>
         <button onclick="toggleMenu(false); navigate('contact')" class="w-full flex items-start gap-3.5 text-left group">
@@ -191,6 +191,7 @@
     // ==========================================
     const STORE_CONFIG = {
       storeName: "AuraWear",
+      bannerImage: "PLACEHOLDER_BANNER_URL", // 12779.png ka direct link yahan dalein
       upiId: "BHARATPE.8H0B1Y2T8N59497@fbpe",
       contactPerson: "Store Support Team",
       addressLine1: "Main Market Road",
@@ -200,138 +201,138 @@
     };
 
     // ==========================================
-    // 2. PRODUCTS DATA (Apni Photo Links Dalein)
+    // 2. 10 PRODUCTS DATA (Direct Image URLs Dalein)
     // ==========================================
     const PRODUCTS = [
       {
         id: "p1",
-        title: "Landscape Jacquard Padded Winter Jacket",
+        title: "Charcoal Ombre Fade Casual Shirt",
         category: "new-drop",
-        price: 289,
-        mrp: 2299,
-        discount: "87%",
-        images: [
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["BEIGE", "BLACK", "GRAY"],
-        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
-        outOfStock: ["7XL", "8XL"],
-        description: "Elevate your winter fashion with this Landscape Jacquard Padded Jacket, thoughtfully designed for men who appreciate premium quality, contemporary styling, and everyday comfort."
+        price: 299,
+        mrp: 999,
+        discount: "70%",
+        images: ["PLACEHOLDER_IMAGE_URL_1"], // 12803_2.png
+        colors: ["CHARCOAL", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
+        outOfStock: [],
+        description: "Trendy charcoal-to-black fade wash casual shirt with single chest pocket and rolled cuffs."
       },
       {
         id: "p2",
-        title: "Modern Contrast Panel Bomber Jacket",
+        title: "White Black Floral Embroidered Shirt",
         category: "new-drop",
-        price: 259,
-        mrp: 2299,
-        discount: "89%",
-        images: [
-          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["NAVY", "BLACK"],
-        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+        price: 399,
+        mrp: 1199,
+        discount: "67%",
+        images: ["PLACEHOLDER_IMAGE_URL_2"], // 12802_2.png
+        colors: ["WHITE", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Clean varsity-inspired bomber jacket with contrast ribbed trims, soft inner lining, and everyday tailored comfort."
+        description: "Crisp white casual shirt with bold black floral embroidery along front and patterned trim."
       },
       {
         id: "p3",
-        title: "Trendy Relaxed Fit Printed Winter Jacket",
+        title: "Dark Brown Vintage Border Casual Shirt",
         category: "new-drop",
-        price: 279,
-        mrp: 2299,
-        discount: "88%",
-        images: [
-          "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["MUSTARD", "BEIGE"],
-        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        price: 349,
+        mrp: 1099,
+        discount: "68%",
+        images: ["PLACEHOLDER_IMAGE_URL_3"], // 12801_2.png
+        colors: ["BROWN", "BEIGE"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Statement graphic winter jacket built with insulated padding and durable outer weave for crisp weather."
+        description: "Rich dark brown casual shirt featuring ornate vertical placket and bottom border detail."
       },
       {
         id: "p4",
-        title: "Trendy Jacquard Printed Padded Jacket",
+        title: "Beige Leaf Embroidered Pocket Shirt",
         category: "new-drop",
-        price: 279,
-        mrp: 2299,
-        discount: "88%",
-        images: [
-          "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["BROWN", "BLACK"],
-        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        price: 399,
+        mrp: 1199,
+        discount: "67%",
+        images: ["PLACEHOLDER_IMAGE_URL_4"], // 12798_2.png
+        colors: ["BEIGE", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Rich textured jacquard outer shell paired with a smooth quilted lining and two practical side pockets."
+        description: "Warm beige casual shirt detailed with black botanical leaf embroidery on front and pocket."
       },
       {
         id: "p5",
-        title: "Classic Comfort Knit Sweater",
+        title: "Jet Black Vertical Textured Casual Shirt",
         category: "hot-selling",
-        price: 299,
-        mrp: 1099,
-        discount: "73%",
-        images: [
-          "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["OLIVE", "CHARCOAL", "BEIGE"],
-        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+        price: 249,
+        mrp: 899,
+        discount: "72%",
+        images: ["PLACEHOLDER_IMAGE_URL_5"], // 12799_2.png
+        colors: ["BLACK", "CHARCOAL"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Soft-touch ribbed knit crewneck sweater with chest stripe detail. Breathable, warm, and easy to layer."
+        description: "Everyday black casual shirt with subtle vertical texture and clean chest pocket."
       },
       {
         id: "p6",
-        title: "Marseille Classic Wool Cardigan",
-        category: "hot-selling",
-        price: 269,
-        mrp: 1580,
-        discount: "83%",
-        images: [
-          "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["CAMEL", "BLACK", "GRAY"],
-        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+        title: "Off-White Brush Stroke Print Shirt",
+        category: "new-drop",
+        price: 299,
+        mrp: 999,
+        discount: "70%",
+        images: ["PLACEHOLDER_IMAGE_URL_6"], // 12800.png
+        colors: ["OFF-WHITE", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Minimal zip-front wool-blend cardigan with a clean collar silhouette for effortless smart-casual layering."
+        description: "Stylish off-white casual shirt with contrasting black brush-stroke print and chest pocket."
       },
       {
         id: "p7",
-        title: "Kingswell Classic Shearling Jacket",
+        title: "Black & White Plaid Check Casual Shirt",
         category: "hot-selling",
-        price: 299,
-        mrp: 1640,
-        discount: "82%",
-        images: [
-          "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["OLIVE GREEN", "BROWN"],
-        sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+        price: 249,
+        mrp: 899,
+        discount: "72%",
+        images: ["PLACEHOLDER_IMAGE_URL_7"], // 12797.png
+        colors: ["BLACK/WHITE", "GRAY"],
+        sizes: ["M", "L", "XL", "XXL"],
         outOfStock: [],
-        description: "Rugged winter field jacket featuring a plush faux-shearling collar, utility flap pockets, and warm inner fleece."
+        description: "Classic black and white check plaid casual shirt with button-down front and pocket."
       },
       {
         id: "p8",
-        title: "Huxley Classic Fleece Jacket",
+        title: "Olive Green Textured Casual Shirt",
         category: "hot-selling",
+        price: 299,
+        mrp: 999,
+        discount: "70%",
+        images: ["PLACEHOLDER_IMAGE_URL_8"], // 12796.png
+        colors: ["OLIVE", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
+        outOfStock: [],
+        description: "Rich olive green textured casual shirt with rolled sleeves and single chest pocket."
+      },
+      {
+        id: "p9",
+        title: "Charcoal Fade + Cream Trouser Combo",
+        category: "hot-selling",
+        price: 299,
+        mrp: 999,
+        discount: "70%",
+        images: ["PLACEHOLDER_IMAGE_URL_9"],
+        colors: ["CHARCOAL", "CREAM"],
+        sizes: ["M", "L", "XL", "XXL"],
+        outOfStock: [],
+        description: "Clean pairing style inspired by charcoal fade casual shirt and light cream trousers."
+      },
+      {
+        id: "p10",
+        title: "Olive Textured + Black Trouser Combo",
+        category: "new-drop",
         price: 249,
-        mrp: 1780,
-        discount: "86%",
-        images: [
-          "https://images.unsplash.com/photo-1548883354-94bcfe321cbb?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
-          "https://images.unsplash.com/photo-1559551409-dadc959f76b8?auto=format&fit=crop&w=700&q=80"
-        ],
-        colors: ["BEIGE", "BLACK", "GRAY"],
-        sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL", "7XL", "8XL"],
-        outOfStock: ["XS", "7XL", "8XL"],
-        description: "Stay warm and comfortable on cooler days with this classic fleece-style jacket. Designed with a clean silhouette, full-length front zipper, stand-up collar, and ribbed cuffs."
+        mrp: 899,
+        discount: "72%",
+        images: ["PLACEHOLDER_IMAGE_URL_10"],
+        colors: ["OLIVE", "BLACK"],
+        sizes: ["M", "L", "XL", "XXL"],
+        outOfStock: [],
+        description: "Smart casual styling inspired by olive green textured shirt and dark trousers."
       }
     ];
 
@@ -344,7 +345,7 @@
     let currentParam = null;
     let checkoutStep = 1;
     let selectedPayment = 'PhonePe';
-    let selectedProductState = { imgIdx: 0, size: 'S', color: 'BEIGE', qty: 1 };
+    let selectedProductState = { imgIdx: 0, size: 'M', color: 'BLACK', qty: 1 };
     let offerSeconds = 59 * 60 + 42;
     let currentOrderId = null;
 
@@ -580,6 +581,9 @@
               <h1 class="text-2xl sm:text-3xl font-extrabold tracking-widest uppercase">${STORE_CONFIG.storeName}</h1>
               <div class="text-[10px] tracking-[0.35em] text-stone-300 mt-1">OWN YOUR STYLE</div>
             </div>
+            <div class="rounded-xl overflow-hidden bg-stone-800 border border-white/10 mb-5">
+              <img src="${STORE_CONFIG.bannerImage}" alt="Men's Fashion Shirt Combos" class="w-full h-56 sm:h-72 object-cover" />
+            </div>
             <div class="grid grid-cols-4 gap-2 mb-5">
               ${PRODUCTS.slice(0, 8).map(item => `
                 <div onclick="openProduct('${item.id}')" class="aspect-[3/4] rounded-lg overflow-hidden bg-stone-800 cursor-pointer border border-white/10">
@@ -589,7 +593,7 @@
             </div>
             <div class="text-center">
               <div class="inline-block bg-[#E11D24] border-2 border-white/80 px-6 py-2 rounded-xl shadow-lg transform -rotate-1">
-                <span class="font-extrabold italic text-2xl sm:text-3xl tracking-wide">WINTER SALE</span>
+                <span class="font-extrabold italic text-2xl sm:text-3xl tracking-wide">SHIRT SALE</span>
               </div>
               <div class="mt-2.5">
                 <span class="inline-block bg-white text-black font-extrabold text-xs px-5 py-1.5 rounded-full tracking-wider uppercase shadow">
@@ -633,9 +637,9 @@
 
       else if (currentView === 'collection' || currentView === 'search') {
         let items = PRODUCTS;
-        let tag = 'FRESH WINTER STYLES';
+        let tag = 'FRESH CASUAL SHIRTS';
         let heading = 'ALL PRODUCTS';
-        let sub = 'Explore our complete winter jacket, hoodie and knitwear lineup.';
+        let sub = 'Explore our complete casual shirts collection.';
 
         if (currentView === 'search') {
           items = PRODUCTS.filter(p => p.title.toLowerCase().includes(currentParam.toLowerCase()));
@@ -645,12 +649,12 @@
         } else if (currentParam === 'new-drop') {
           items = PRODUCTS.filter(p => p.category === 'new-drop');
           heading = 'NEW DROP';
-          sub = 'Statement padded, printed and denim jackets in an extended size range.';
+          sub = 'Washed, embroidered, brush print and border casual shirts.';
         } else if (currentParam === 'hot-selling') {
           items = PRODUCTS.filter(p => p.category === 'hot-selling');
           tag = 'CUSTOMER FAVOURITES';
           heading = 'HOT SELLING';
-          sub = 'Versatile jackets, hoodies and knits for cooler days.';
+          sub = 'Popular everyday casual shirts.';
         }
 
         app.innerHTML = `
@@ -705,7 +709,7 @@
 
             <div class="mt-5">
               <div class="text-xs font-bold uppercase tracking-wider mb-2">SIZE: <span class="text-stone-600">${s.size}</span></div>
-              <div class="grid grid-cols-5 gap-2">
+              <div class="grid grid-cols-4 gap-2">
                 ${p.sizes.map(sz => {
                   const oos = p.outOfStock.includes(sz);
                   const active = s.size === sz;
@@ -781,10 +785,10 @@
               <h2 class="font-bold text-base">Product Description</h2>
               <p class="text-xs text-stone-600 leading-relaxed">${p.description}</p>
               <ul class="text-xs text-stone-700 space-y-1.5 list-disc pl-4">
-                <li>Classic winter-ready silhouette with soft inner lining</li>
-                <li>Full-length durable front zipper &amp; stand-up collar</li>
-                <li>Two practical side pockets &amp; ribbed cuffs</li>
-                <li>Comfortable everyday fit — easy to layer</li>
+                <li>Comfortable casual shirt cut for everyday styling</li>
+                <li>Neat collar and clean button placket finish</li>
+                <li>Easy to pair with jeans, chinos, or trousers</li>
+                <li>Available in M, L, XL, and XXL sizes</li>
               </ul>
 
               <div class="pt-2">
@@ -792,18 +796,13 @@
                 <div class="overflow-x-auto border border-stone-200 rounded-xl">
                   <table class="w-full text-xs text-center">
                     <thead class="bg-stone-50 font-bold border-b border-stone-200">
-                      <tr><th class="py-2">Size</th><th>Chest</th><th>Shoulder</th><th>Sleeve</th></tr>
+                      <tr><th class="py-2">Size</th><th>Chest</th><th>Shoulder</th><th>Length</th></tr>
                     </thead>
                     <tbody class="divide-y divide-stone-100">
-                      <tr><td class="py-2 font-semibold">S</td><td>38"</td><td>17"</td><td>24"</td></tr>
-                      <tr><td class="py-2 font-semibold">M</td><td>40"</td><td>17.5"</td><td>24.5"</td></tr>
-                      <tr><td class="py-2 font-semibold">L</td><td>42"</td><td>18"</td><td>25"</td></tr>
-                      <tr><td class="py-2 font-semibold">XL</td><td>44"</td><td>18.5"</td><td>25.5"</td></tr>
-                      <tr><td class="py-2 font-semibold">2XL</td><td>46"</td><td>19"</td><td>26"</td></tr>
-                      <tr><td class="py-2 font-semibold">3XL</td><td>48"</td><td>19.5"</td><td>26.5"</td></tr>
-                      <tr><td class="py-2 font-semibold">4XL</td><td>50"</td><td>20"</td><td>27"</td></tr>
-                      <tr><td class="py-2 font-semibold">5XL</td><td>52"</td><td>20.5"</td><td>27.5"</td></tr>
-                      <tr><td class="py-2 font-semibold">6XL</td><td>54"</td><td>21"</td><td>28"</td></tr>
+                      <tr><td class="py-2 font-semibold">M</td><td>40"</td><td>17.5"</td><td>28"</td></tr>
+                      <tr><td class="py-2 font-semibold">L</td><td>42"</td><td>18"</td><td>29"</td></tr>
+                      <tr><td class="py-2 font-semibold">XL</td><td>44"</td><td>18.5"</td><td>30"</td></tr>
+                      <tr><td class="py-2 font-semibold">XXL</td><td>46"</td><td>19"</td><td>30.5"</td></tr>
                     </tbody>
                   </table>
                 </div>
